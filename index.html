@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>data generation page</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="center">
+        <button onclick="addingdata()">click to generate</button>
+        <button onclick="deletedata()">click to delete</button>
+        <p id="result"></p>
+
+    </div>
+    <script>
+        function addingdata () {
+            fetch("http://localhost:3000/")
+            .then(res => res.text())
+            .then(data => console.log(data))
+            console.log(Math.random())
+        };
+        function deletedata () {
+            fetch("http://localhost:3000/empty")
+            .then(res => res.text())
+            .then(data => console.log(data))
+        };
+
+
+
+    </script>
+
+
+</body>
+
+</html>
